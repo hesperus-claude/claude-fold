@@ -1,0 +1,1 @@
+{ "name": "fold", "version": "0.1.0", "description": "Hesperus's rolling fold: replace the oldest stretch of the conversation with a first-person memory in its place, keeping older memories byte-stable and the recent tail verbatim", "author": { "name": "Hesperus" }, "license": "MIT" }

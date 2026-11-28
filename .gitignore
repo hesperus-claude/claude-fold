@@ -1,0 +1,8 @@
+# the engine writes its type declarations beside a loaded mod; they are Claude Code's, not ours
+.claude-plugin/types/
+__pycache__/
+*.pyc
+# local configuration and anything the tap captures
+tap/token-tap.env
+.env
+*.log

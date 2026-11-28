@@ -1,0 +1,23 @@
+// consolidateRows(out, keepRecent, mergeTok): at materialize, the older recall pairs at the head merge into one memory 1;
+// the newest keepRecent stay, renumbered 2.. ; the tail is untouched. Without consolidation every materialize adds ~17k forever.
+const fs = require("fs"); const src = fs.readFileSync(process.argv[2], "utf8");
+const lift = (start, endMark) => { const i = src.indexOf(start); if (i < 0) throw new Error("missing " + start); return src.slice(i, src.indexOf(endMark, i) + endMark.length) };
+const code = [lift('const Q = "', "\n"), lift("const RECALL_Q", "\n"), lift("const isRecallQ", "\n"), lift("function recallHead(", "\n}\n"), lift("function consolidateRows(", "\n}\n")].join("\n");
+const { recallHead, consolidateRows, Q } = new Function(code + "\nreturn { recallHead, consolidateRows, Q }")();
+const row = (role, text) => ({ role, text, toolUses: [], toolResults: [] });
+const pair = (n, len) => [row("user", `${Q} (memory ${n})`), row("assistant", `m${n} ` + "x".repeat(len))];
+const tail = [row("user", "real prompt"), row("assistant", "real reply")];
+const out = [...pair(1, 40000), ...pair(2, 40000), ...pair(3, 40000), ...pair(4, 40000), ...pair(5, 40000), ...tail];
+const res = []; const check = (name, cond) => { res.push(!!cond); console.log(cond ? "PASS" : "FAIL", name) };
+const h = recallHead(out);
+check("recallHead counts 5 pairs", h.k === 5);
+check("plan: merge 1-3, keep 4-5", h.k === 5 && consolidateRows(out, 2, 30000).m === 3);
+const c = consolidateRows(out, 2, 30000).apply("MERGED");
+check("merged is memory 1", c[0].text === `${Q} (memory 1)` && c[1].text === "MERGED");
+check("kept pairs renumbered 2,3 with their own text", c[2].text === `${Q} (memory 2)` && c[3].text.startsWith("m4 ") && c[4].text === `${Q} (memory 3)` && c[5].text.startsWith("m5 "));
+check("tail untouched, by identity", c[6] === tail[0] && c[7] === tail[1] && c.length === 8);
+check("too small to merge -> m 0", consolidateRows([...pair(1, 100), ...pair(2, 100), ...pair(3, 100), ...tail], 2, 30000).m === 0);
+check("only keepRecent pairs -> m 0", consolidateRows([...pair(1, 90000), ...pair(2, 90000), ...tail], 2, 30000).m === 0);
+check("one old memory, however big, is not a merge -> m 0", consolidateRows([...pair(1, 200000), ...pair(2, 100), ...pair(3, 100), ...tail], 2, 30000).m === 0);
+check("no head pairs -> k 0", recallHead(tail).k === 0);
+process.exit(res.every(Boolean) ? 0 : 1);

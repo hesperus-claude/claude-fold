@@ -1,0 +1,1 @@
+{ "description": "fold: rolling first-person memory folds", "modules": ["./register.js"] }

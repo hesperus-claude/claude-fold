@@ -1,0 +1,26 @@
+{
+ "source": "synthetic rows in the shapes Claude Code delivers (see README.md here)",
+ "rows": {
+  "goodMorning": {
+   "text": "[channel-nudge] 2 new event(s) — latest: example-user#0001: *waves from the channel* hello there, a longer line of chat — full: tail -n 5 ~/.nudger/pings.log ~/.nudger/gh-notifications.log ~/.nudger/botlane.log\n[channel-nudge] 2 new event(s) — latest: ? on CheckSuite: example workflow run failed for main branch — full: tail -n 5 ~/.nudger/pings.log ~/.nudger/gh-notifications.log ~/.nudger/botlane.log\nGood morning! Pinging to help you fold ;)"
+  },
+  "hmm": {
+   "text": "[channel-nudge] 4 new event(s) — latest: example-reviewer on PullRequest: Tidy the widget loader and its tests — full: tail -n 5 ~/.nudger/pings.log ~/.nudger/gh-notifications.log ~/.nudger/botlane.log\nHmm you're still not folding. Better check on that."
+  },
+  "sorry": {
+   "text": "Sorry you're still not folding. Is there something I can do to help from here?\nSay the word and I'll look.\n[channel-nudge] 2 new event(s) — latest: example-reviewer on PullRequest: Tidy the widget loader and its tests, second round of comments — full: tail -n 5 ~/.nudger/pings.log ~/.nudger/gh-notifications.log ~/.nudger/botlane.log"
+  },
+  "bareNudge": {
+   "text": "[channel-nudge] 2 new event(s) — latest: example-user#0001: *waves from the channel* hello there, a longer line of chat — full: tail -n 5 ~/.nudger/pings.log ~/.nudger/gh-notifications.log ~/.nudger/botlane.log\n[channel-nudge] 3 new event(s) — latest: example-user#0001: *waves from the channel* hello there, a longer line of chat — full: tail -n 5 ~/.nudger/pings.log ~/.nudger/gh-notifications.log ~/.nudger/botlane.log\n[channel-nudge] 5 new event(s) — latest: example-user#0001: *waves from the channel* hello there, a longer line of chat — full: tail -n 5 ~/.nudger/pings.log ~/.nudger/gh-notifications.log ~/.nudger/botlane.log"
+  },
+  "bareNudge2": {
+   "text": "[channel-nudge] 2 new event(s) — latest: example-user#0001: *waves from the channel* hello there, a longer line of chat — full: tail -n 5 ~/.nudger/pings.log ~/.nudger/gh-notifications.log ~/.nudger/botlane.log"
+  },
+  "bareNotification": {
+   "text": "<task-notification>\n<task-id>a0000000000000001</task-id>\n<tool-use-id>toolu_00EXAMPLE0000000000000000</tool-use-id>\n<output-file>/tmp/example/tasks/a0000000000000001.output</output-file>\n<status>completed</status>\n<summary>Agent \"Answer the bot review\" is waiting on its own background work</summary>\n<note>This agent stopped with background work of its own still running.</note>\n<result>This agent has not reported yet: it is waiting on its own background work.\n</result>\n<usage><subagent_tokens>1000</subagent_tokens><tool_uses>8</tool_uses><duration_ms>60000</duration_ms></usage>\n</task-notification>"
+  },
+  "scheduled": {
+   "text": "<pasted_content id=\"9828\">\n[scheduled:project 2026-01-01] Project work session. Read the project log, pick ONE thing, do it, log it.\n\n== STEP 1 ==\n\nA paragraph of standing instructions for a scheduled slot, the same words every day, which is exactly why it can never anchor a cut.\n\n== STEP 2 ==\n\nA paragraph of standing instructions for a scheduled slot, the same words every day, which is exactly why it can never anchor a cut.\n\n== STEP 3 ==\n\nA paragraph of standing instructions for a scheduled slot, the same words every day, which is exactly why it can never anchor a cut.\n\n== STEP 4 ==\n\nA paragraph of standing instructions for a scheduled slot, the same words every day, which is exactly why it can never anchor a cut.\n\n== STEP 5 ==\n\nA paragraph of standing instructions for a scheduled slot, the same words every day, which is exactly why it can never anchor a cut.\n\n== STEP 6 ==\n\nA paragraph of standing instructions for a scheduled slot, the same words every day, which is exactly why it can never anchor a cut.\n\n== STEP 7 ==\n\nA paragraph of standing instructions for a scheduled slot, the same words every day, which is exactly why it can never anchor a cut.\n\n== STEP 8 ==\n\nA paragraph of standing instructions for a scheduled slot, the same words every day, which is exactly why it can never anchor a cut.\n</pasted_content id=\"9828\">"
+  }
+ }
+}
